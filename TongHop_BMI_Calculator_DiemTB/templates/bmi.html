@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Tính BMI{% endblock %}
+{% block content %}
+<div class="container">
+    <h2>Tính chỉ số BMI</h2>
+    <p class="subtitle">Nhập chiều cao và cân nặng để kiểm tra chỉ số cơ thể</p>
+    <form method="POST">
+        <div class="field">
+            <label for="chieu_cao">Chiều cao (cm)</label>
+            <input id="chieu_cao" type="text" name="chieu_cao" value="{{ chieu_cao_text }}"
+                   placeholder="Ví dụ: 170 hoặc 165,5" required>
+            <div class="muted">Chiều cao từ 50 đến 250 cm</div>
+            {% if loi_chieu_cao %}<div class="error">{{ loi_chieu_cao }}</div>{% endif %}
+        </div>
+        <div class="field">
+            <label for="can_nang">Cân nặng (kg)</label>
+            <input id="can_nang" type="text" name="can_nang" value="{{ can_nang_text }}"
+                   placeholder="Ví dụ: 60 hoặc 55,5" required>
+            <div class="muted">Cân nặng từ 10 đến 300 kg</div>
+            {% if loi_can_nang %}<div class="error">{{ loi_can_nang }}</div>{% endif %}
+        </div>
+        <button class="main-btn" type="submit">Tính chỉ số BMI</button>
+    </form>
+    {% if bmi is not none %}
+    <div class="result {{ mau_ket_qua }}">
+        <div><strong>CHỈ SỐ BMI CỦA BẠN</strong></div>
+        <div class="score">{{ "%.1f"|format(bmi) }}</div>
+        <strong>{{ phan_loai }}</strong>
+        <hr style="border:0;border-top:1px solid #ddd;margin:15px 0">
+        <p>Cân nặng tương ứng với BMI từ 18,5 đến dưới 23:</p>
+        <strong>{{ "%.1f"|format(can_nang_min) }} – {{ "%.1f"|format(can_nang_max) }} kg</strong>
+    </div>
+    {% endif %}
+    <p class="muted" style="text-align:center;margin-top:15px">Phân loại BMI theo tiêu chuẩn châu Á</p>
+</div>
+{% endblock %}

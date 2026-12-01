@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Tính điểm học phần{% endblock %}
+{% block content %}
+<div class="container">
+    <h2>Tính điểm học phần</h2>
+    <p class="subtitle">Nhập điểm chuyên cần, giữa kỳ và cuối kỳ</p>
+    <form method="POST">
+        <div class="field">
+            <label>Điểm chuyên cần (10%)</label>
+            <input type="text" name="cc" value="{{ cc_text }}" placeholder="Từ 0 đến 10" required>
+            {% if loi_cc %}<div class="error">{{ loi_cc }}</div>{% endif %}
+        </div>
+        <div class="field">
+            <label>Điểm giữa kỳ (30%)</label>
+            <input type="text" name="gk" value="{{ gk_text }}" placeholder="Từ 0 đến 10" required>
+            {% if loi_gk %}<div class="error">{{ loi_gk }}</div>{% endif %}
+        </div>
+        <div class="field">
+            <label>Điểm cuối kỳ (60%)</label>
+            <input type="text" name="ck" value="{{ ck_text }}" placeholder="Từ 0 đến 10" required>
+            {% if loi_ck %}<div class="error">{{ loi_ck }}</div>{% endif %}
+        </div>
+        <button class="main-btn" type="submit">Tính điểm</button>
+    </form>
+    {% if diem_hp is not none %}
+    <div class="result">
+        <div>ĐIỂM HỌC PHẦN</div>
+        <div class="score">{{ "%.1f"|format(diem_hp) }}</div>
+        <strong>Điểm chữ: {{ diem_chu }}</strong>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

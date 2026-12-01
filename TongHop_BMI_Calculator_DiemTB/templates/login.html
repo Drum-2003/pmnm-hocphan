@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Đăng nhập{% endblock %}
+{% block content %}
+<div class="container">
+    <h2>Đăng nhập</h2>
+    <p class="subtitle">Đăng nhập để sử dụng ba chức năng</p>
+    <form method="POST">
+        <div class="field">
+            <label>Tên đăng nhập</label>
+            <input type="text" name="username" required>
+        </div>
+        <div class="field">
+            <label>Mật khẩu</label>
+            <input type="password" name="password" required>
+        </div>
+        <button class="main-btn" type="submit">Đăng nhập</button>
+    </form>
+    <p class="auth-link">Chưa có tài khoản? <a href="{{ url_for('register') }}">Đăng ký ngay</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Đăng ký{% endblock %}
+{% block content %}
+<div class="container">
+    <h2>Đăng ký tài khoản</h2>
+    <p class="subtitle">Tạo tài khoản để sử dụng ứng dụng</p>
+    <form method="POST">
+        <div class="field">
+            <label>Tên đăng nhập</label>
+            <input type="text" name="username" required>
+        </div>
+        <div class="field">
+            <label>Mật khẩu (ít nhất 6 ký tự)</label>
+            <input type="password" name="password" required>
+        </div>
+        <div class="field">
+            <label>Nhập lại mật khẩu</label>
+            <input type="password" name="confirm_password" required>
+        </div>
+        <button class="main-btn" type="submit">Đăng ký</button>
+    </form>
+    <p class="auth-link">Đã có tài khoản? <a href="{{ url_for('login') }}">Đăng nhập</a></p>
+</div>
+{% endblock %}

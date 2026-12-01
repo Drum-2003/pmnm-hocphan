@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Trang chủ{% endblock %}
+{% block content %}
+<div class="container" style="max-width:850px">
+    <h1>Chào mừng bạn đến với ứng dụng!</h1>
+    <p class="subtitle">Chọn một chức năng bên dưới hoặc sử dụng thanh menu phía trên.</p>
+    <div class="cards">
+        <a class="card-link" href="{{ url_for('tinh_bmi') }}">
+            <strong>⚖️ Tính chỉ số BMI</strong>
+            <span class="muted">Kiểm tra chỉ số cơ thể theo chiều cao và cân nặng</span>
+        </a>
+        <a class="card-link" href="{{ url_for('calculator') }}">
+            <strong>➗ Máy tính Calculator</strong>
+            <span class="muted">Thực hiện cộng, trừ, nhân và chia</span>
+        </a>
+        <a class="card-link" href="{{ url_for('tinh_diem') }}">
+            <strong>🎓 Tính điểm trung bình</strong>
+            <span class="muted">Tính điểm học phần và xếp loại điểm chữ</span>
+        </a>
+    </div>
+</div>
+{% endblock %}
